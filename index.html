@@ -1,29 +1,188 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#b4a08c"><meta name="description" content="Aranea Bella — conexão, companhia, intimismo. Curiosidade, confiança e descoberta consciente.">
-<title>Aranea Bella — Belladona</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
-:root{--sand:#b4a08c;--sand2:#c1ad99;--ink:#0b0909;--paper:#d0c0ad;--white:#f6f0e9;--ease:cubic-bezier(.2,.75,.2,1)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:'Cormorant Garamond',serif;overflow-x:hidden}body.intro-lock{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{user-select:none;-webkit-user-drag:none;pointer-events:none}.intro{position:fixed;inset:0;background:var(--ink);z-index:99;display:grid;place-items:center;transition:opacity 1s var(--ease),visibility 1s}.intro.hide{opacity:0;visibility:hidden}.intro-mark{width:min(54vw,380px);filter:invert(1);opacity:0;transform:translateY(18px);animation:mark-in 1.5s var(--ease) .2s forwards}.intro-spider{position:absolute;top:-100px;left:50%;width:54px;transform:translateX(-50%);animation:spider-drop 1.9s var(--ease) .6s forwards,spider-bounce 1.3s ease-in-out 2.5s 2}.intro-line{position:absolute;top:0;left:50%;width:1px;height:30vh;background:#eee;transform-origin:top;opacity:0;animation:line-in .8s ease .5s forwards}.intro-caption{position:absolute;bottom:13%;color:#e7ddd1;letter-spacing:.3em;font-size:12px;opacity:0;animation:fade 1s ease 1.3s forwards}.skip{position:absolute;bottom:30px;right:32px;background:none;border:0;color:#aaa;letter-spacing:.12em;text-transform:uppercase;font-size:10px;cursor:pointer}@keyframes mark-in{to{opacity:1;transform:translateY(0)}}@keyframes line-in{to{opacity:1}}@keyframes fade{to{opacity:.8}}@keyframes spider-drop{0%{top:-100px}70%{top:42%}85%{top:35%}100%{top:38%}}@keyframes spider-bounce{0%,100%{top:38%}40%{top:43%}70%{top:36%}}
-.site{opacity:0;transition:opacity 1.1s ease}.site.ready{opacity:1}.frame{min-height:100vh;position:relative;padding:clamp(20px,4vw,54px);overflow:hidden}.branch{position:absolute;pointer-events:none;opacity:.9;mix-blend-mode:multiply}.branch-top{width:clamp(210px,37vw,510px);top:-4%;left:-5%;transform:rotate(-9deg)}.branch-side{width:clamp(220px,43vw,560px);right:-12%;top:25%;transform:rotate(8deg)}.flower-cluster{position:absolute;right:-4%;bottom:-4%;width:min(58vw,700px);opacity:.7;mix-blend-mode:multiply}.logo{position:relative;z-index:2;width:clamp(180px,27vw,330px);display:block}.logo img{width:100%}.topline{position:absolute;top:clamp(24px,5vw,58px);right:clamp(20px,5vw,60px);font-size:clamp(12px,1.6vw,17px);letter-spacing:.2em;text-align:right;line-height:1.15}.intro-links{position:relative;z-index:4;display:flex;gap:4px;align-items:center;margin-top:clamp(28px,5vh,55px);width:max-content;max-width:100%;background:rgba(225,211,194,.58);border-radius:22px;padding:12px 18px;backdrop-filter:blur(4px)}.intro-links a{font-family:'Playfair Display',serif;text-transform:uppercase;font-size:clamp(12px,1.8vw,20px);padding:3px 10px;border-bottom:1px solid transparent;transition:border-color .3s}.intro-links a:hover{border-color:var(--ink)}.tiny-spider{width:40px;margin:0 5px}.socials{position:relative;z-index:4;display:flex;align-items:center;gap:16px;margin-top:14px;background:rgba(225,211,194,.45);width:max-content;padding:8px 14px;border-radius:12px}.socials a{display:grid;place-items:center;transition:transform .25s}.socials a:hover{transform:translateY(-3px)}.socials img{width:25px;height:25px;object-fit:contain}.content{position:relative;z-index:3;display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,1.12fr);gap:clamp(25px,6vw,95px);align-items:center;margin:clamp(50px,9vh,120px) auto 0;max-width:1240px}.bio{background:rgba(230,217,203,.53);padding:clamp(20px,3vw,38px);border-radius:3px;max-width:530px;box-shadow:0 8px 40px rgba(20,10,4,.04);font-size:clamp(16px,1.8vw,21px);line-height:1.28}.bio p{margin:0 0 .42em}.bio p:last-child{margin-bottom:0}.bio strong{font-weight:700}.portrait-wrap{position:relative;min-height:300px;aspect-ratio:1.08/1;display:flex;align-items:center;justify-content:center}.portrait{width:100%;max-height:590px;object-fit:cover;border-radius:0 0 0 45px;filter:drop-shadow(0 20px 20px rgba(10,0,0,.28));mix-blend-mode:multiply}.web-overlay{position:absolute;width:55%;right:-4%;top:-7%;opacity:.75;transform:rotate(5deg)}.flower-label{position:absolute;left:4%;bottom:-8%;font-size:clamp(28px,4vw,58px);letter-spacing:-.05em;line-height:.9;white-space:nowrap;font-family:'Playfair Display',serif}.flower-label span{font-size:.45em;letter-spacing:.2em;display:block;margin-top:10px}.flower-sprig{position:absolute;width:37%;left:-9%;bottom:4%;opacity:.8;mix-blend-mode:multiply}.footer{position:relative;z-index:5;display:flex;justify-content:space-between;gap:20px;align-items:end;margin-top:80px;padding:20px 0 6px;border-top:1px solid rgba(0,0,0,.2);font-size:13px;letter-spacing:.12em;text-transform:uppercase}.footer button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;letter-spacing:inherit;text-transform:inherit}.legal{position:fixed;inset:0;z-index:50;background:rgba(8,6,6,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}.legal.open{display:flex}.legal-panel{background:var(--sand2);width:min(720px,100%);max-height:85vh;overflow:auto;padding:clamp(22px,5vw,48px);position:relative}.legal-panel h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(28px,4vw,46px);margin:0 0 16px}.legal-panel h3{font-size:20px;margin:25px 0 6px}.legal-panel p,.legal-panel li{font-size:17px;line-height:1.45}.close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:25px;cursor:pointer}.legal-panel .legal-back{border:1px solid var(--ink);padding:8px 14px;background:transparent;cursor:pointer;margin-top:15px}.fade-in{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.ready .fade-in{opacity:1;transform:none}.ready .fade-in:nth-child(2){transition-delay:.2s}.ready .fade-in:nth-child(3){transition-delay:.35s}
-@media(max-width:760px){.frame{padding:22px}.branch-top{width:55vw;top:-3%;left:-9%}.branch-side{width:52vw;right:-23%;top:30%}.flower-cluster{width:66vw;right:-20%;bottom:-6%}.topline{top:25px;right:20px;font-size:11px}.logo{width:clamp(175px,52vw,270px)}.intro-links{margin-top:28px;padding:9px 8px;border-radius:16px;gap:0}.intro-links a{font-size:13px;padding:4px 8px}.tiny-spider{width:32px}.socials{gap:14px}.content{grid-template-columns:1fr;gap:38px;margin-top:60px}.bio{max-width:none;font-size:18px}.portrait-wrap{width:100%;max-width:580px;margin:auto;min-height:0}.flower-label{left:12%;bottom:-5%;font-size:35px}.flower-sprig{width:34%;left:-4%;bottom:0}.footer{margin-top:55px;font-size:10px;align-items:center}.footer span{max-width:55%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ad9882">
+
+  <title>Aranea Bella — Belladona</title>
+  <meta name="description" content="Aranea Bella. Conexão, companhia e intimismo.">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="intro-lock">
-<div class="intro" id="intro" aria-label="Abertura Aranea Bella"><span class="intro-line"></span><img class="intro-mark" src="assets/L0G.png" alt="Aranea Bella"><img class="intro-spider" src="assets/SPE.png" alt=""><div class="intro-caption">CONEXÃO · COMPANHIA · INTIMISMO</div><button class="skip" id="skip">entrar ↗</button></div>
-<main class="site" id="site"><section class="frame">
-<img class="branch branch-top" src="assets/PDA.png" alt=""><img class="branch branch-side" src="assets/GLO.png" alt=""><img class="flower-cluster" src="assets/AVE.png" alt="">
-<header><a class="logo fade-in" href="#top" aria-label="Aranea Bella início"><img src="assets/L0G.png" alt="Aranea Bella — Belladona"></a><div class="topline fade-in">BRASIL<br> SÃO PAULO | SP</div>
-<nav class="intro-links fade-in" aria-label="Conceitos"><a href="#conexao">Conexão</a><a href="#companhia">Companhia</a><a href="#intimismo">Intimismo</a></nav><img class="tiny-spider fade-in" src="assets/SPE.png" alt="Aranha"><nav class="socials fade-in" aria-label="Links externos"><a href="https://privacy.com.br/@aranea" target="_blank" rel="noopener noreferrer" aria-label="Privacy"><img src="assets/PRV.png" alt="PRV"></a><a href="https://linkspix.app/araneabella" target="_blank" rel="noopener noreferrer" aria-label="Pix"><img src="assets/PIX.png" alt="PIX"></a><a href="https://x.com/AraneaBella" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="assets/TWT.png" alt="TWT"></a></nav></header>
-<section class="content"><article class="bio fade-in" id="conexao"><p>Curiosidade sempre foi mais forte do que o medo.</p><p>Foi ela que me trouxe até o mundo da sensualidade.</p><p id="companhia">Com a submissão aprendi a importância da confiança, da escuta e da entrega consciente.</p><p>O tempo incentivou minha própria forma de expressão.</p><p><strong>Informação, responsabilidade e consciência são pontos que valorizo acima de aparências.</strong></p><p>Aprender e descobrir é uma das minhas maiores paixões.</p><p>Em especial, juntos.</p><p>Mais do que sexo, prefiro conhecer pessoas.</p><p>Boas conversas. Curiosidade. Profundidade.</p></article><div class="portrait-wrap fade-in" id="intimismo"><img class="portrait" src="assets/MBY.png" alt="Imagem editorial de Aranea Bella"><img class="web-overlay" src="assets/TIA.png" alt=""><img class="flower-sprig" src="assets/CLR.png" alt=""><div class="flower-label">Branda · Deleite · Sinestesia · Maciez<span>ARANEA BELLA</span></div></div></section>
-<footer class="footer"><span>ARANEA BELLA · BELLADONA</span><span>© <span id="year"></span></span><span><button data-open="privacy">Privacidade</button> · <button data-open="license">Licença</button></span></footer>
-</section></main>
-<div class="legal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="legal-panel"><button class="close" data-close aria-label="Fechar">×</button><h2 id="privacy-title">Privacidade</h2><p>Este site é uma página de apresentação. Ele foi concebido para funcionar sem formulários, contas, comentários ou coleta intencional de dados pessoais.</p><h3>Dados e navegação</h3><p>O site não possui analytics, pixels publicitários, banco de dados, cookies próprios de rastreamento ou campos para envio de informações. O provedor de hospedagem e o navegador podem registrar dados técnicos de acesso, conforme suas políticas.</p><h3>Links externos</h3><p>Os ícones direcionam para plataformas externas (Privacy, Pix e X). Ao acessá-las, você passa a estar sujeito às políticas e práticas dessas plataformas.</p><h3>Imagens e proteção</h3><p>Imagens são exibidas como elementos visuais e não como links de abertura. Medidas simples de bloqueio de clique direito e arraste podem desencorajar ações, mas não impedem capturas de tela, cópias via navegador, ferramentas técnicas ou gravação de conteúdo exibido.</p><h3>Contato e atualizações</h3><p>Esta política pode ser atualizada para refletir mudanças no site. Não há formulário de contato nesta página; utilize os canais externos disponibilizados.</p><button class="legal-back" data-close>Voltar</button></div></div>
-<div class="legal" id="license" role="dialog" aria-modal="true" aria-labelledby="license-title"><div class="legal-panel"><button class="close" data-close aria-label="Fechar">×</button><h2 id="license-title">Licença & uso</h2><p>© <span class="year"></span> Aranea Bella. Todos os direitos reservados, salvo indicação específica.</p><h3>Conteúdo</h3><p>Textos, identidade visual, composições, fotografias, ilustrações e demais elementos autorais desta página não são oferecidos sob licença aberta. Não é permitida reprodução, redistribuição, adaptação, uso comercial ou publicação sem autorização prévia, salvo permissões legais aplicáveis.</p><h3>Links e componentes de terceiros</h3><p>Ícones e links de plataformas externas são usados para direcionamento. Marcas e serviços de terceiros permanecem de seus respectivos titulares.</p><h3>Limites de proteção</h3><p>Recursos no front-end não conseguem garantir que conteúdo visual seja impossível de copiar. Esta licença comunica os direitos de uso, mas não substitui medidas legais ou técnicas específicas.</p><button class="legal-back" data-close>Voltar</button></div></div>
-<script>
-(()=>{const intro=document.getElementById('intro'),site=document.getElementById('site');function enter(){intro.classList.add('hide');document.body.classList.remove('intro-lock');site.classList.add('ready')}setTimeout(enter,4300);document.getElementById('skip').addEventListener('click',enter);document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.year').forEach(x=>x.textContent=new Date().getFullYear());document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).classList.add('open')));document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.legal').classList.remove('open')));document.querySelectorAll('.legal').forEach(p=>p.addEventListener('click',e=>{if(e.target===p)p.classList.remove('open')}));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.legal.open').forEach(p=>p.classList.remove('open'))});document.addEventListener('contextmenu',e=>{if(e.target.closest('img'))e.preventDefault()});document.querySelectorAll('img').forEach(img=>img.addEventListener('dragstart',e=>e.preventDefault()));})();
-</script>
-</body></html>
+
+<body>
+  <main class="scene" id="scene">
+
+    <!-- GALHOS DECORATIVOS -->
+    <img class="branch branch-top" src="PDA.png" alt="" draggable="false">
+    <img class="branch branch-left" src="GLO.png" alt="" draggable="false">
+    <img class="branch branch-bottom" src="AVE.png" alt="" draggable="false">
+
+    <!-- IDENTIDADE -->
+    <header class="identity">
+      <img class="logo" src="L0G.png" alt="Aranea Bella Belladona" draggable="false">
+
+      <div class="concepts">
+        <span>CONEXÃO</span>
+        <span>COMPANHIA</span>
+        <span class="concept-third">INTIMISMO</span>
+      </div>
+    </header>
+
+    <!-- ARANHA ANIMADA -->
+    <div class="spider-system" aria-hidden="true">
+      <div class="spider-web"></div>
+      <img class="spider" src="SPE.png" alt="" draggable="false">
+    </div>
+
+    <!-- LOCAL -->
+    <div class="location">
+      BRASIL<br>
+      SÃO PAULO | SP
+    </div>
+
+    <!-- LINKS -->
+    <nav class="social" aria-label="Links externos">
+
+      <a href="https://linkspix.app/araneabella"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="PIX">
+        <img src="PIX.png" alt="PIX" draggable="false">
+      </a>
+
+      <a href="https://privacy.com.br/@aranea"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Privacy">
+        <img src="PRV.png" alt="PRV" draggable="false">
+      </a>
+
+      <a href="https://x.com/AraneaBella"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="X">
+        <img src="TWT.png" alt="X" draggable="false">
+      </a>
+
+    </nav>
+
+    <!-- FOTOGRAFIA -->
+    <div class="portrait-frame">
+      <img class="portrait" src="MBY.png" alt="" draggable="false">
+    </div>
+
+    <!-- GALHOS SOBRE A FOTOGRAFIA -->
+    <img class="photo-branch" src="PDA.png" alt="" draggable="false">
+
+    <!-- APRESENTAÇÃO -->
+    <section class="presentation">
+      <p>Curiosidade sempre foi mais forte do que o medo.</p>
+
+      <p>Foi ela que me trouxe até o mundo da sensualidade.</p>
+
+      <p>
+        Com a submissão que aprendi a importância da confiança,
+        da escuta e da entrega consciente.
+      </p>
+
+      <p>O tempo incentivou minha própria forma de expressão.</p>
+
+      <p class="highlight">
+        Informação, responsabilidade e consciência são pontos
+        que valorizo acima de aparências.
+      </p>
+
+      <p>Aprender e descobrir é uma das minhas maiores paixões.</p>
+
+      <p>Em especial, juntos.</p>
+
+      <p>Mais do que sexo, prefiro conhecer pessoas.</p>
+
+      <p class="highlight">Boas conversas. Curiosidade. Profundidade.</p>
+
+      <img class="web-corner" src="TIA.png" alt="" draggable="false">
+    </section>
+
+    <!-- FLORAL -->
+    <div class="floral">
+      <div class="floral-words">
+        <span>Branda</span>
+        <span>Deleite</span>
+        <span>Sinestesia</span>
+        <span>Maciez</span>
+      </div>
+
+      <img class="flower flower-one" src="NRC.png" alt="" draggable="false">
+      <img class="flower flower-two" src="MRG.png" alt="" draggable="false">
+      <img class="flower flower-three" src="CLR.png" alt="" draggable="false">
+
+      <img class="floral-tree" src="AVE.png" alt="" draggable="false">
+    </div>
+
+    <!-- RODAPÉ DISCRETO -->
+    <footer class="legal">
+      <button type="button" data-open="privacy">PRIVACIDADE</button>
+      <span>·</span>
+      <button type="button" data-open="license">LICENÇA</button>
+    </footer>
+
+    <!-- PRIVACIDADE -->
+    <dialog id="privacy">
+      <button class="close" data-close aria-label="Fechar">×</button>
+
+      <h2>Privacidade</h2>
+
+      <p>
+        Este site é uma página de apresentação pessoal. Não possui formulários,
+        cadastro, sistema de autenticação ou coleta intencional de informações
+        pessoais diretamente.
+      </p>
+
+      <p>
+        Os links externos direcionam a plataformas de terceiros que possuem
+        suas próprias políticas de privacidade, cookies e tratamento de dados.
+      </p>
+
+      <p>
+        A hospedagem e a infraestrutura do domínio podem processar informações
+        técnicas, como endereço IP, registros de acesso e dados necessários
+        para disponibilizar o site.
+      </p>
+
+      <p>
+        Não são utilizados neste site mecanismos próprios de rastreamento
+        publicitário ou analytics.
+      </p>
+    </dialog>
+
+    <!-- LICENÇA -->
+    <dialog id="license">
+      <button class="close" data-close aria-label="Fechar">×</button>
+
+      <h2>Licença & Direitos Autorais</h2>
+
+      <p>
+        O conteúdo visual, a identidade, os textos, a composição e os elementos
+        autorais de Aranea Bella são reservados à sua autora, salvo materiais
+        de terceiros utilizados sob suas respectivas condições.
+      </p>
+
+      <p>
+        Não é autorizada a reprodução, redistribuição, comercialização,
+        utilização em outros projetos ou apropriação da identidade visual
+        sem autorização expressa.
+      </p>
+
+      <p>
+        A visualização pública do site não concede licença de utilização
+        de seus materiais.
+      </p>
+    </dialog>
+
+  </main>
+</body>
+</html>
