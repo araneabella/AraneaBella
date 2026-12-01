@@ -1,646 +1,514 @@
-
-/* =========================================
-   ARANEA BELLA — BELLDONA
-   ========================================= */
+/* =========================================================
+   ARANEA BELLA — composição baseada no protótipo PDF (16:9)
+   Todas as imagens são chamadas da raiz do repositório.
+   ========================================================= */
 
 :root {
-  --sand: #ad9882;
-  --sand-light: #c1ad99;
-  --black: #050505;
-  --paper: rgba(211, 195, 177, 0.52);
+  --sand: #a6937d;          /* fundo do protótipo: RGB 166,147,125 */
+  --sand-light: #bbab96;    /* círculos e painel claro */
+  --sand-panel: rgba(203, 188, 169, .82);
+  --ink: #050505;
+  --red-shadow: rgba(30, 0, 0, .34);
+  --stage-w: min(100vw, 177.7778svh);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  background: var(--sand);
-  scroll-behavior: smooth;
-}
+html, body { min-height: 100%; }
 
 body {
   margin: 0;
   background: var(--sand);
-  color: var(--black);
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
 
-.scene {
-  position: relative;
+.site {
   width: 100%;
-  min-height: 100vh;
-  height: 100svh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   background: var(--sand);
 }
 
-/* =========================================
-   GALHOS
-   ========================================= */
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: var(--stage-w);
+  max-width: 1920px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--sand);
+  container-type: inline-size;
+}
 
+/* Camada comum dos PNGs ilustrados: remove visualmente o branco do fundo. */
+.art {
+  display: block;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Ramos de moldura: proporções posicionadas a partir da página do PDF. */
 .branch {
   position: absolute;
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
+  z-index: 2;
+  height: auto;
 }
 
-.branch-top {
-  width: 36%;
-  top: -7%;
-  left: -4%;
-  transform: rotate(-7deg);
+.branch-top-left {
+  width: 24%;
+  left: -2.8%;
+  top: -25%;
+  transform: rotate(48deg) scaleX(-1);
+  transform-origin: 50% 50%;
 }
 
-.branch-left {
-  width: 43%;
-  left: -12%;
-  top: 42%;
-  transform: rotate(8deg);
-  opacity: 0.95;
+.branch-left-mid {
+  width: 13.4%;
+  left: -4.2%;
+  top: 29.3%;
+  transform: rotate(3deg);
 }
 
-.branch-bottom {
-  width: 44%;
-  right: -8%;
-  bottom: -12%;
-  opacity: 0.95;
+.branch-left-bottom {
+  width: 19%;
+  left: -7%;
+  bottom: -13%;
+  transform: rotate(180deg) scaleX(-1);
 }
 
-/* =========================================
-   LOGOTIPO
-   ========================================= */
+.branch-photo-top {
+  z-index: 7;
+  width: 39%;
+  right: -6.7%;
+  top: -24%;
+  transform: rotate(188deg) scaleX(-1);
+}
 
-.identity {
+.branch-photo-cross {
+  z-index: 7;
+  width: 29%;
+  right: 21%;
+  top: 23%;
+  transform: rotate(180deg) scaleX(-1);
+}
+
+/* Marca: o PNG tem fundo branco, integrado pela mistura multiply. */
+.brand {
   position: absolute;
   z-index: 5;
-  left: 5.5%;
-  top: 1.5%;
-  width: 31%;
+  left: 0%;
+  top: -11.8%;
+  width: 29.4%;
 }
 
-.logo {
-  display: block;
+.brand-logo {
   width: 100%;
-  max-width: 310px;
   height: auto;
+}
+
+/* Aranha principal: fio fino fixo + corpo com queda e bounce em CSS. */
+.spider-drop {
+  position: absolute;
+  z-index: 8;
+  left: 9.1%;
+  top: 18.6%;
+  width: 3.6%;
+  height: 15%;
+  transform-origin: 50% 0;
+  animation: spider-swing-in 3.2s cubic-bezier(.2,.75,.28,1) both;
+}
+
+
+.spider-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
-/* =========================================
-   CONCEITOS
-   ========================================= */
+@keyframes spider-swing-in {
+  0%   { transform: translateY(-125%) rotate(-7deg); opacity: 0; }
+  8%   { opacity: 1; }
+  62%  { transform: translateY(8%) rotate(2.5deg); }
+  72%  { transform: translateY(-10%) rotate(-1.8deg); }
+  82%  { transform: translateY(4%) rotate(1deg); }
+  91%  { transform: translateY(-2%) rotate(-.5deg); }
+  100% { transform: translateY(0) rotate(0); opacity: 1; }
+}
 
+/* Pílula de conceitos, no mesmo quadrante e proporção do protótipo. */
 .concepts {
-  position: relative;
-  margin-top: 6.5%;
-  width: 100%;
-  max-width: 360px;
-  min-height: 74px;
-  padding: 14px 20px;
-  border-radius: 23px;
-  background: rgba(212, 195, 176, 0.62);
-
+  position: absolute;
+  z-index: 5;
+  left: 3.65%;
+  top: 31.05%;
+  width: 29.7%;
+  height: 9.55%;
+  padding: 1.1% 2.1% .8%;
+  border-radius: 2.2cqw;
+  background: rgba(205, 190, 171, .84);
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
   align-items: center;
-  text-align: center;
-  font-size: clamp(11px, 1.5vw, 17px);
-  letter-spacing: -0.7px;
+  justify-items: center;
+  font-size: clamp(12px, 1.46cqw, 28px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1;
 }
 
-.concepts span {
-  white-space: nowrap;
+.concept-rule {
+  position: absolute;
+  left: 28.5%;
+  top: 54%;
+  width: 42%;
+  height: 1px;
+  background: rgba(0,0,0,.8);
 }
 
-.concept-third {
+.concept-intimacy {
   grid-column: 1 / -1;
-  margin-top: 3px;
+  grid-row: 2;
+  margin-top: -1%;
 }
-
-/* =========================================
-   ARANHA
-   ========================================= */
-
-.spider-system {
-  position: absolute;
-  z-index: 8;
-  left: 12%;
-  top: 24%;
-  width: 44px;
-  height: 170px;
-  pointer-events: none;
-}
-
-.spider-web {
-  position: absolute;
-  top: -90px;
-  left: 50%;
-  height: 90px;
-  width: 1px;
-  background: rgba(0, 0, 0, 0.65);
-  transform-origin: top;
-}
-
-.spider {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 48px;
-  height: auto;
-  transform: translateX(-50%);
-  animation: spider-drop 2.8s cubic-bezier(.34, 1.45, .64, 1) both;
-}
-
-@keyframes spider-drop {
-  0% {
-    transform: translate(-50%, -110px);
-  }
-
-  62% {
-    transform: translate(-50%, 12px);
-  }
-
-  76% {
-    transform: translate(-50%, -7px);
-  }
-
-  88% {
-    transform: translate(-50%, 3px);
-  }
-
-  100% {
-    transform: translate(-50%, 0);
-  }
-}
-
-/* =========================================
-   LOCALIZAÇÃO
-   ========================================= */
 
 .location {
   position: absolute;
-  z-index: 6;
-  left: 39%;
-  top: 34%;
-  font-size: clamp(9px, 1.2vw, 14px);
-  line-height: 1.05;
+  z-index: 8;
+  left: 38.4%;
+  top: 35.1%;
+  width: 7.5%;
+  margin: 0;
   text-align: center;
-  font-weight: bold;
+  font-size: clamp(10px, 1.15cqw, 22px);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.06em;
 }
 
-/* =========================================
-   REDES / LINKS
-   ========================================= */
+.location span { white-space: nowrap; }
 
+/* Ícones em retângulo bege translúcido. */
 .social {
   position: absolute;
   z-index: 9;
-  left: 35.2%;
-  top: 43.5%;
+  left: 35.25%;
+  top: 41.2%;
+  width: 10.35%;
+  height: 6.9%;
+  padding: .55% 1.1%;
+  border-radius: .7cqw;
+  background: rgba(202, 185, 164, .86);
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 10px 15px;
-  border-radius: 9px;
-  background: rgba(210, 190, 171, 0.8);
+  justify-content: space-around;
+  gap: 8%;
 }
 
 .social a {
+  width: 27%;
+  height: 78%;
+  min-width: 0;
   display: grid;
   place-items: center;
-  width: 27px;
-  height: 30px;
-  transition: transform 180ms ease;
+  color: #050505;
+  text-decoration: none;
+  transition: transform .25s ease, opacity .25s ease;
 }
 
-.social a:hover {
-  transform: translateY(-4px);
+.social a:hover { transform: translateY(-5px); opacity: .72; }
+.social a:focus-visible { outline: 1px solid #000; outline-offset: 4px; }
+.social-icon { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.x-icon { width: 95%; height: 95%; }
+
+/* Foto: painel preto independente + recorte interno para esconder a margem branca do PNG. */
+.photo-black-panel {
+  position: absolute;
+  z-index: 3;
+  left: 45.55%;
+  top: 4.1%;
+  width: 16.8%;
+  height: 43.8%;
+  border-radius: 1.1cqw;
+  background: #020202;
+  box-shadow: 0 1.1cqw 1.5cqw rgba(0,0,0,.24);
 }
 
-.social img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =========================================
-   FOTOGRAFIA
-   ========================================= */
-
-.portrait-frame {
+.portrait-wrap {
   position: absolute;
   z-index: 4;
-  top: 4.2%;
-  right: 4.5%;
-  width: 51%;
-  height: 44%;
-  border-radius: 24px;
-  background: #000;
+  left: 52.8%;
+  top: -4.6%;
+  width: 59%;
+  height: 57.7%;
+  margin: 0;
   overflow: hidden;
-  box-shadow: 0 24px 28px rgba(0, 0, 0, 0.34);
+  border-radius: 1.1cqw 0 0 0;
+  filter: drop-shadow(0 1.15cqw 1.05cqw rgba(0,0,0,.30));
 }
 
 .portrait {
-  width: 100%;
-  height: 100%;
   display: block;
-  object-fit: cover;
-  object-position: 55% 50%;
-}
-
-/* Galho sobre a fotografia */
-
-.photo-branch {
-  position: absolute;
-  z-index: 7;
   pointer-events: none;
-  width: 43%;
-  top: -4%;
-  right: 2%;
-  transform: rotate(12deg);
+  user-select: none;
+  -webkit-user-drag: none;
+  position: absolute;
+  width: 122%;
+  max-width: none;
+  height: 100%;
+  left: -17.5%;
+  top: 0;
+  object-fit: cover;
+  object-position: 68% 47%;
 }
 
-/* =========================================
-   TEXTO
-   ========================================= */
+/* A segunda aranha é decorativa, menor e menos contrastante. */
+.photo-spider {
+  position: absolute;
+  z-index: 8;
+  left: 53.5%;
+  top: 42.3%;
+  width: 7.2%;
+  height: 13.8%;
+  opacity: .94;
+  transform-origin: 50% 0;
+  animation: hanging-bob 4.8s ease-in-out 1.5s infinite;
+}
 
+
+.photo-spider img { width: 100%; height: 100%; object-fit: contain; }
+
+@keyframes hanging-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  18% { transform: translateY(5%) rotate(1.7deg); }
+  34% { transform: translateY(-2%) rotate(-1.3deg); }
+  52% { transform: translateY(2%) rotate(.7deg); }
+  68% { transform: translateY(0) rotate(0); }
+}
+
+/* Texto: caixa no quadrante inferior esquerdo. */
 .presentation {
   position: absolute;
-  z-index: 5;
-  left: 9.2%;
-  bottom: 10%;
-  width: 33%;
-  padding: 12px 14px 18px;
-  background: var(--paper);
-  border-radius: 2px;
-  font-size: clamp(10px, 1.25vw, 14px);
-  line-height: 1.42;
-  letter-spacing: -0.25px;
+  z-index: 9;
+  left: 9.25%;
+  top: 54.35%;
+  width: 33.05%;
+  min-height: 34.3%;
+  padding: .7% .75% 1.15%;
+  border-radius: .18cqw;
+  background: #bbab96;
+  font-size: clamp(11px, 1.16cqw, 22px);
+  line-height: 1.43;
+  letter-spacing: -.018em;
 }
 
-.presentation p {
-  margin: 0 0 4px;
-}
+.presentation p { margin: 0 0 .17em; }
+.presentation .opening,
+.presentation .emphasis,
+.presentation .closing { font-weight: 700; }
+.presentation .emphasis { margin-top: .06em; }
+.presentation .closing { margin-top: .12em; }
 
-.presentation .highlight {
-  font-weight: bold;
-}
-
-.web-corner {
+.corner-web {
   position: absolute;
-  width: 43px;
-  height: auto;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
+  z-index: 2;
+  width: 9.2%;
+  right: 1%;
+  bottom: 1.4%;
 }
 
-/* =========================================
-   FLORES
-   ========================================= */
-
+/* Círculo e desenho botânico do quadrante inferior direito. */
 .floral {
   position: absolute;
-  z-index: 3;
-  right: -2%;
-  bottom: -6%;
-  width: 44%;
-  height: 46%;
+  z-index: 5;
+  right: -3.8%;
+  bottom: -14.5%;
+  width: 44.5%;
+  height: 51.5%;
   border-radius: 50%;
-  background: rgba(218, 204, 187, 0.30);
+  background: rgba(199, 184, 164, .65);
 }
 
 .floral-words {
   position: absolute;
-  z-index: 4;
-  left: 4%;
-  top: 3%;
+  z-index: 5;
+  left: 6%;
+  top: -12.5%;
   width: 100%;
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 0;
-  font-size: clamp(17px, 3vw, 36px);
-  letter-spacing: -2px;
   white-space: nowrap;
+  font-size: clamp(18px, 3.55cqw, 66px);
+  line-height: 1;
+  letter-spacing: -.105em;
+  transform: scaleX(.86);
+  transform-origin: left center;
 }
 
-.floral-words span {
-  padding: 0 5px;
-  border-right: 1px solid rgba(0, 0, 0, 0.5);
-}
-
-.floral-words span:last-child {
-  border-right: 0;
-}
-
-.flower {
-  position: absolute;
-  z-index: 3;
-  width: 25%;
-  height: auto;
-  pointer-events: none;
-}
-
-.flower-one {
-  left: 2%;
-  bottom: 13%;
-  transform: rotate(-18deg);
-}
-
-.flower-two {
-  right: 9%;
-  top: 22%;
-  transform: rotate(12deg);
-}
-
-.flower-three {
-  left: 38%;
-  bottom: 3%;
-  transform: rotate(20deg);
-}
+.floral-words span { padding: 0 .24em; }
+.floral-words i { width: 1px; height: .92em; background: rgba(0,0,0,.85); flex: 0 0 1px; }
 
 .floral-tree {
   position: absolute;
   z-index: 2;
-  width: 72%;
+  width: 96%;
   height: auto;
-  left: 18%;
-  bottom: -7%;
-  pointer-events: none;
+  left: -3%;
+  bottom: -51%;
 }
 
-/* =========================================
-   LICENÇA / PRIVACIDADE
-   ========================================= */
+.flower {
+  position: absolute;
+  z-index: 4;
+  width: 20%;
+  height: auto;
+}
 
-.legal {
+.flower-left { left: 6%; top: 48%; transform: rotate(-13deg); }
+.flower-center { left: 39%; top: 10%; width: 21%; transform: rotate(7deg); }
+.flower-right { right: 8%; top: 25%; width: 18%; transform: rotate(13deg); }
+.flower-far-right { right: -2%; top: 30%; width: 16%; transform: rotate(-9deg); }
+
+/* Documentos legais discretos e modais. */
+.legal-links {
   position: absolute;
   z-index: 20;
-  left: 12px;
-  bottom: 10px;
+  left: 1.5%;
+  bottom: 1.2%;
   display: flex;
   align-items: center;
-  gap: 7px;
-  opacity: 0.65;
-  font-size: 9px;
+  gap: .55em;
+  color: rgba(0,0,0,.72);
+  font: 600 clamp(8px, .62cqw, 12px)/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: .07em;
 }
 
-.legal button {
-  color: black;
-  background: none;
+.legal-links button {
+  padding: .4em .2em;
   border: 0;
+  color: inherit;
+  background: transparent;
   font: inherit;
   cursor: pointer;
-  padding: 4px;
 }
 
-.legal button:hover {
-  opacity: 1;
-  text-decoration: underline;
-}
+.legal-links button:hover { text-decoration: underline; }
+.legal-links button:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 
-dialog {
-  width: min(480px, calc(100% - 32px));
-  max-height: 80vh;
+.legal-dialog {
+  width: min(590px, calc(100vw - 32px));
+  max-height: min(78svh, 700px);
   overflow: auto;
-  background: #c0aa95;
-  color: #000;
-  border: 1px solid #000;
-  padding: 30px;
-  font-family: Georgia, "Times New Roman", serif;
+  padding: 38px clamp(24px, 4vw, 46px);
+  border: 1px solid rgba(0,0,0,.55);
+  border-radius: 2px;
+  color: #080706;
+  background: #c4b29c;
+  box-shadow: 0 20px 70px rgba(0,0,0,.35);
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(3px);
+.legal-dialog::backdrop { background: rgba(13,10,8,.68); backdrop-filter: blur(3px); }
+.legal-dialog h2 { margin: 0 0 22px; font-size: clamp(27px, 4vw, 39px); font-weight: 400; letter-spacing: -.045em; }
+.legal-dialog p { font-size: 15px; line-height: 1.65; }
+.legal-dialog .dialog-kicker { margin: 0 0 12px; font-size: 10px; letter-spacing: .16em; }
+.dialog-close { position: absolute; top: 10px; right: 16px; padding: 0 4px; border: 0; background: transparent; color: #000; font: 32px/1 Georgia, serif; cursor: pointer; }
+
+/* Entrada de composição: os objetos chegam em sequência, sem deslocar o grid. */
+.stage:not(.is-ready) .brand,
+.stage:not(.is-ready) .concepts,
+.stage:not(.is-ready) .location,
+.stage:not(.is-ready) .social,
+.stage:not(.is-ready) .presentation,
+.stage:not(.is-ready) .floral,
+.stage:not(.is-ready) .portrait-wrap {
+  opacity: 0;
 }
 
-dialog h2 {
-  font-size: 24px;
-  font-weight: normal;
+.stage.is-ready .brand,
+.stage.is-ready .concepts,
+.stage.is-ready .location,
+.stage.is-ready .social,
+.stage.is-ready .presentation,
+.stage.is-ready .floral,
+.stage.is-ready .portrait-wrap {
+  opacity: 1;
+  transition: opacity 1.1s ease, transform 1.25s cubic-bezier(.16,1,.3,1);
 }
 
-dialog p {
-  font-size: 14px;
-  line-height: 1.6;
-}
+.stage:not(.is-ready) .brand { transform: translateY(-14px); }
+.stage:not(.is-ready) .portrait-wrap { transform: translateX(24px); }
+.stage:not(.is-ready) .presentation { transform: translateY(18px); }
+.stage:not(.is-ready) .floral { transform: translateY(24px); }
 
-.close {
-  float: right;
-  border: 0;
-  background: transparent;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-/* =========================================
-   RESPONSIVIDADE
-   ========================================= */
-
-@media (max-width: 700px) {
-
-  .scene {
-    min-height: 900px;
-    height: 100svh;
+/* Em ecrãs menores, o enquadramento deixa de ser uma miniatura 16:9. */
+@media (max-width: 760px) {
+  .site { display: block; min-height: 100svh; overflow: hidden; }
+  .stage {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    min-height: 174vw;
+    height: 174vw;
+    max-height: 1000px;
     overflow: hidden;
   }
 
-  .identity {
-    left: 5%;
-    top: 3%;
-    width: 43%;
-  }
+  .branch-top-left { width: 37%; left: -7%; top: -10%; }
+  .branch-left-mid { width: 23%; left: -9%; top: 43%; }
+  .branch-left-bottom { width: 30%; left: -12%; bottom: -8%; }
+  .branch-photo-top { width: 45%; right: -11%; top: -8%; }
+  .branch-photo-cross { width: 30%; right: 27%; top: 24%; }
 
+  .brand { left: 4%; top: 1%; width: 49%; }
+  .spider-drop { left: 13%; top: 20%; width: 7%; height: 12%; }
   .concepts {
-    margin-top: 8%;
-    padding: 10px 7px;
-    min-height: 65px;
-    font-size: 10px;
+    left: 4%; top: 29%; width: 48%; height: 9%;
+    border-radius: 22px; padding: 2% 3%; font-size: clamp(11px, 3.1vw, 16px);
   }
-
-  .spider-system {
-    left: 11%;
-    top: 28%;
-    transform: scale(0.85);
-  }
-
-  .location {
-    left: 44%;
-    top: 35%;
-    font-size: 10px;
-  }
-
-  .portrait-frame {
-    width: 57%;
-    height: 34%;
-    right: 3%;
-    top: 5%;
-    border-radius: 15px;
-  }
-
-  .photo-branch {
-    width: 45%;
-    right: -1%;
-    top: 0;
-  }
-
-  .social {
-    left: 42%;
-    top: 41%;
-    gap: 9px;
-    padding: 7px 10px;
-  }
-
-  .social a {
-    width: 22px;
-    height: 24px;
-  }
-
-  .presentation {
-    left: 5%;
-    bottom: 8%;
-    width: 53%;
-    padding: 10px;
-    font-size: 10px;
-    line-height: 1.36;
-  }
-
-  .floral {
-    width: 60%;
-    height: 38%;
-    right: -6%;
-    bottom: 1%;
-  }
-
-  .floral-words {
-    font-size: 19px;
-    letter-spacing: -1.5px;
-  }
-
-  .floral-words span {
-    padding: 0 2px;
-  }
-
-  .flower {
-    width: 29%;
-  }
-
-  .floral-tree {
-    width: 83%;
-    left: 11%;
-    bottom: -4%;
-  }
-
-  .branch-top {
-    width: 48%;
-  }
-
-  .branch-left {
-    width: 57%;
-    left: -25%;
-    top: 45%;
-  }
-
-  .branch-bottom {
-    width: 53%;
-  }
+  .location { left: 52%; top: 31%; width: 25%; font-size: clamp(10px, 2.6vw, 14px); }
+  .social { left: 53%; top: 38%; width: 28%; height: 7%; border-radius: 8px; padding: 2% 3%; }
+  .photo-black-panel { left: 39%; top: 2%; width: 61%; height: 29%; border-radius: 14px; }
+  .portrait-wrap { left: 45%; top: 0; width: 65%; height: 34%; border-radius: 14px 0 0 0; }
+  .portrait { width: 126%; left: -18%; object-position: 68% 48%; }
+  .photo-spider { left: 52%; top: 30%; width: 10%; height: 14%; }
+  .presentation { left: 5%; top: 47%; width: 53%; min-height: 30%; padding: 2.2%; font-size: clamp(10px, 2.45vw, 13px); line-height: 1.42; }
+  .corner-web { width: 11%; }
+  .floral { right: -13%; bottom: -2%; width: 67%; height: 31%; }
+  .floral-words { left: -1%; top: -12%; font-size: clamp(16px, 4.3vw, 23px); transform: scaleX(.88); }
+  .floral-words span { padding: 0 .19em; }
+  .floral-tree { width: 100%; height: auto; left: -3%; bottom: -27%; }
+  .flower { width: 21%; }
+  .flower-center { width: 22%; }
+  .flower-right { width: 19%; }
+  .flower-far-right { width: 17%; }
+  .legal-links { left: 4%; bottom: 1.3%; font-size: 9px; }
 }
 
-/* Telas muito pequenas */
-
-@media (max-width: 380px) {
-
-  .presentation {
-    width: 56%;
-    font-size: 9px;
-  }
-
-  .floral-words {
-    font-size: 15px;
-  }
-
-  .social {
-    left: 40%;
-  }
-
+@media (max-width: 390px) {
+  .stage { min-height: 190vw; height: 190vw; }
+  .presentation { top: 46%; width: 58%; font-size: 10px; }
+  .floral { width: 69%; height: 25%; bottom: -5%; }
+  .floral-words { font-size: 15px; }
 }
-
-/* =========================================
-   ACESSIBILIDADE: MOVIMENTO REDUZIDO
-   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
-/* Entrada suave da composição */
-
-.scene > * {
-  opacity: 0;
-  transition:
-    opacity 900ms ease,
-    transform 1200ms cubic-bezier(.2, .7, .2, 1);
-}
-
-.scene.loaded > * {
-  opacity: 1;
-}
-
-.identity {
-  transform: translateY(-18px);
-}
-
-.scene.loaded .identity {
-  transform: translateY(0);
-}
-
-.portrait-frame {
-  transform: translateX(28px);
-  transition:
-    opacity 1000ms ease,
-    transform 1400ms cubic-bezier(.16, 1, .3, 1);
-}
-
-.scene.loaded .portrait-frame {
-  transform: translateX(0);
-}
-
-.presentation {
-  transform: translateY(25px);
-}
-
-.scene.loaded .presentation {
-  transform: translateY(0);
-}
-
-.floral {
-  transform: translateY(40px);
-  transition:
-    opacity 1200ms ease,
-    transform 1600ms cubic-bezier(.16, 1, .3, 1);
-}
-
-.scene.loaded .floral {
-  transform: translateY(0);
-}
-
-.branch {
-  transition: opacity 1600ms ease;
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .stage:not(.is-ready) .brand,
+  .stage:not(.is-ready) .concepts,
+  .stage:not(.is-ready) .location,
+  .stage:not(.is-ready) .social,
+  .stage:not(.is-ready) .presentation,
+  .stage:not(.is-ready) .floral,
+  .stage:not(.is-ready) .portrait-wrap { opacity: 1; transform: none; }
 }
