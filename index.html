@@ -64,7 +64,8 @@ noscript ~ * {}
 #foot span{opacity:.6;padding:0 6px}
 /* ---- paisagem 1456x818 ---- */
 .land #photo{left:754px;top:-13px;width:731px;height:502px}
-.land #rect{left:662px;top:34px;width:520px;height:359px;border-radius:30px 0 0 30px}.land #circle{left:873px;top:510px;width:660px;height:660px}
+.land #rect{left:662px;top:34px;width:520px;height:359px;border-radius:30px 0 0 30px}
+.land #circle{left:873px;top:510px;width:660px;height:660px}
 .land #logoWrap{left:65px;top:8px;width:287px;height:168px;--k:1}
 .land #nav{left:53px;top:254px;width:432px;height:79px}
 .land .navi{font-size:22px}
@@ -84,8 +85,9 @@ noscript ~ * {}
 .land #foot{left:135px;top:742px}
 /* ---- retrato 720x1720 ---- */
 .port #photo{left:-60px;top:372px;width:800px;height:549px}
-.port #rect{left:30px;top:420px;width:300px;height:330px;border-radius:30px 6px 6px 30px}
-.port #rect{left:30px;top:420px;width:560px;height:330px;border-radius:30px 0 0 30px}.port #logoWrap{left:40px;top:26px;width:300px;height:176px;--k:1.045}
+.port #rect{left:30px;top:420px;width:560px;height:330px;border-radius:30px 0 0 30px}
+.port #circle{left:-40px;top:1460px;width:800px;height:800px}
+.port #logoWrap{left:40px;top:26px;width:300px;height:176px;--k:1.045}
 .port #nav{left:30px;top:252px;width:432px;height:79px}
 .port .navi{font-size:22px}
 .port #n1{left:28px;top:13px}.port #n2{left:186px;top:13px}.port #n3{left:109px;top:47px}
@@ -157,7 +159,7 @@ noscript ~ * {}
     <p class="b t">Boas conversas. Curiosidade. Profundidade.</p>
   </section>
   <div id="q1" class="abs im im-web qweb"></div>
-  <div id="q2" class="abs im im-web qweb" style="transform:rotate(180deg)"></div>
+  <div id="q2" class="abs im im-web qweb" style="transform:scaleY(-1)"></div>
 
   <div id="words" class="abs" aria-label="Branda, Deleite, Sinestesia, Maciez">
     <span class="w">Branda</span><span class="s"></span><span class="w">Deleite</span><span class="s"></span><span class="w">Sinestesia</span><span class="s"></span><span class="w">Maciez</span>
@@ -226,18 +228,18 @@ var DECOR_LAND = [
  ['branchA',70,704,160,-12,0,2,[0,300,1100]],
  ['branchB',1165,-18,330,12,1,5,[520,-200,900]],
  ['branchB',878,238,232,-12,0,5,[0,320,1000]],
- ['flowerB',784,386,108,-20,0,2,[0,160,1250,.5]],
- ['flowerA',858,372,104,18,0,2,[0,160,1320,.5]],
+ ['flowerB',784,346,108,-20,0,4,[0,160,1250,.5]],
+ ['flowerA',858,332,104,18,0,4,[0,160,1320,.5]],
  ['tree',1036,478,380,-6,0,2,[0,520,650]],
  ['branchB',1170,696,300,-8,1,2,[420,200,1050]],
- ['flowerB',1170,520,118,-12,0,4,[0,80,1400,.4]],
- ['flowerB',1255,526,124,8,0,4,[0,80,1480,.4]],
- ['flowerA',985,575,150,10,0,4,[0,80,1560,.4]],
- ['flowerC',1160,592,86,0,0,4,[0,80,1640,.4]],
- ['flowerB',1365,612,96,-15,0,4,[0,80,1720,.4]],
- ['flowerA',893,678,100,-8,0,4,[0,80,1800,.4]],
- ['flowerC',1050,665,80,25,0,4,[0,80,1880,.4]],
- ['flowerA',1285,640,110,30,0,4,[0,80,1960,.4]]
+ ['flowerB',1364,604,100,-14,0,4,[0,60,1400,.4]],
+ ['flowerA',1355,567,86,18,0,4,[0,60,1490,.4]],
+ ['flowerC',1294,497,92,-6,0,4,[0,60,1580,.4]],
+ ['flowerB',1084,482,108,24,0,4,[0,60,1670,.4]],
+ ['flowerA',1057,500,84,-20,0,4,[0,60,1760,.4]],
+ ['flowerC',1010,546,96,10,0,4,[0,60,1850,.4]],
+ ['flowerB',992,645,90,-12,0,4,[0,60,1940,.4]],
+ ['flowerA',996,658,102,16,0,4,[0,60,2030,.4]]
 ];
 var DECOR_PORT = [
  ['branchB',-30,-30,330,0,0,2,[-420,-100,700]],
@@ -250,12 +252,14 @@ var DECOR_PORT = [
  ['tree',190,1440,380,-4,0,2,[0,520,650]],
  ['branchB',430,1590,300,-8,1,2,[420,200,1050]],
  ['branchA',-90,1500,200,40,0,2,[-300,200,1060]],
- ['flowerB',120,1520,120,-12,0,4,[0,80,1400,.4]],
- ['flowerB',470,1500,126,8,0,4,[0,80,1480,.4]],
- ['flowerA',270,1560,150,10,0,4,[0,80,1560,.4]],
- ['flowerC',380,1620,90,0,0,4,[0,80,1640,.4]],
- ['flowerB',590,1620,100,-15,0,4,[0,80,1720,.4]],
- ['flowerA',20,1620,110,-8,0,4,[0,80,1800,.4]]
+ ['flowerB',518,1573,100,-14,0,4,[0,60,1400,.4]],
+ ['flowerA',511,1535,86,18,0,4,[0,60,1490,.4]],
+ ['flowerC',453,1463,92,-6,0,4,[0,60,1580,.4]],
+ ['flowerB',243,1441,108,24,0,4,[0,60,1670,.4]],
+ ['flowerA',216,1458,84,-20,0,4,[0,60,1760,.4]],
+ ['flowerC',167,1502,96,10,0,4,[0,60,1850,.4]],
+ ['flowerB',146,1600,90,-12,0,4,[0,60,1940,.4]],
+ ['flowerA',149,1613,102,16,0,4,[0,60,2030,.4]]
 ];
 
 var $ = function(s){ return document.querySelector(s); };
